@@ -117,7 +117,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-
 .chip{padding:7px 13px;border-radius:999px;border:1.5px solid currentColor;font-weight:600;font-size:14px}
 .flags{font-size:min(9vw,40px);letter-spacing:.08em;margin-top:14px}
 
-.vino{font-family:var(--serif);font-style:italic;font-weight:700;font-size:min(13vw,78px);line-height:1.08;margin-top:16px}
 .word{display:inline-block;white-space:nowrap}
 .pop{display:inline-block;opacity:0;transform:scale(.3) translateY(20px)}
 .slide.active .pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:var(--d)}
@@ -253,15 +252,12 @@ const CONFIG = {
   // 🍝 Comilonas
   cenas: 222222,
 
-  // 🍷 Frase del vino (PROVISIONAL)
-  fraseVino: "muchooooooo vino 🍷",
-
   // 📸 Momentos (las fotos van incrustadas al final del archivo, en el mismo orden)
   //    Las que no tienen "titulo" salen como "Nuestro 2026 / 1 de 5"
   fotos: [
     { titulo: "Así empezó todo", lugar: "2023", icono: "💌", pos: "50% 18%", texto: "Ya apuntábamos maneras con los morritos 😗" },
-    { lugar: "Sete Cidades, Azores", pos: "50% 70%", texto: "Tu cara lo dice todo 😆" },
-    { lugar: "Milán",                pos: "50% 68%", texto: "Posando como si fuéramos de allí 😎" },
+    { lugar: "Sete Cidades, Azores", pos: "50% 70%", texto: "Las caras que tenemos 😂" },
+    { lugar: "Milán",                pos: "50% 68%", texto: "Posando como buenos guiris 😎" },
     { lugar: "Fuerteventura",        pos: "62% 50%", texto: "Sol, mar y tú. No necesito nada más ☀️" },
     { lugar: "PortAventura",         pos: "50% 22%", texto: "En la cola del Furious Baco, a punto de subirnos por 14.ª vez 🎢" },
     { lugar: "",                     pos: "58% 62%", texto: "Aunque esté nublado, contigo siempre sale el sol 🌤️" },
@@ -275,7 +271,7 @@ const CONFIG = {
 
   // 💌 Mensaje final (PROVISIONAL: cada línea es un párrafo)
   mensajeFinal: [
-    "Gracias por cada comilona, cada viaje, cada copa de vino y por aguantar cada enfado mío sin sentido.",
+    "Gracias por cada comilona, cada viaje y por aguantar cada enfado mío sin sentido.",
     "De todos los minutos de ese contador, mis favoritos son los que paso contigo.",
     "Y lo mejor todavía está por venir."
   ],
@@ -435,12 +431,6 @@ S.push({ solid:'#4f1028', bg:'linear-gradient(170deg,#3d0c1f 0%,#6e1634 100%)', 
   <p class="label reveal" style="--d:.3s">comilonas</p>
   <p class="small reveal" style="--d:2s">Dato 100% real, verificado por mi cuenta del banco 💸</p>`});
 
-const vino = popText(C.fraseVino, 1.1);
-S.push({ solid:'#3a0818', bg:'radial-gradient(120% 90% at 50% 100%,#7a1a3c 0%,#3a0818 60%,#22040e 100%)', fg:'#ffe3ea', accent:'#ff9fb6', html:`
-  <p class="phrase reveal">Y sobre todo…</p>
-  <p class="vino accent">${vino.html}</p>
-  <p class="small reveal" style="--d:${(vino.end + .7).toFixed(2)}s">Copas exactas: mejor no contarlas</p>`});
-
 S.push({ solid:'#fde9dc', bg:'#fde9dc', fg:'#4a0f24', html:`
   <p class="kicker reveal">${C.frases.length > 1 ? 'Las frases que más te he dicho' : 'La frase que más te he dicho'}</p>
   <div class="tracks">${C.frases.map((f, i) => `
@@ -448,7 +438,7 @@ S.push({ solid:'#fde9dc', bg:'#fde9dc', fg:'#4a0f24', html:`
       <span class="rank">#${i + 1}</span>
       <div><p class="t">“${f.texto}”</p><p class="m">${f.meta}</p></div>
     </div>`).join('')}</div>
-  <p class="small reveal" style="--d:${(.9 + C.frases.length * .25).toFixed(2)}s">Número 1 en nuestra casa, año tras año. Y casi siempre con razón 😌</p>`});
+  <p class="small reveal" style="--d:${(.9 + C.frases.length * .25).toFixed(2)}s">Tanto que casi te la tatúas</p>`});
 
 const finEnd = .3 + C.mensajeFinal.length * .75;
 S.push({ solid:'#2e1030', bg:'linear-gradient(170deg,#2e1030 0%,#4a1846 100%)', fg:'#ffe3ea', hearts:true, html:`
@@ -467,7 +457,7 @@ S.push({ solid:'#fff4ee', bg:'#fff4ee', fg:'#4a0f24', cls:'summary', html:`
     <div class="tile reveal" style="--d:.75s"><b data-count="${C.paises}">0</b><span>${plural(C.paises, 'país', 'países')}</span></div>
     <div class="tile reveal" style="--d:.85s"><b data-count="${C.cenas}">0</b><span>comilonas</span></div>
     <div class="tile wide reveal" style="--d:.95s"><b>Faltan ${diasAniversario} días</b><span>para cumplir ${aniosCumple} años juntos, el ${fechaCorta(aniversario)}</span></div>
-    <div class="tile wide dark reveal" style="--d:1.1s"><b>Vino: muchooo 🍷</b><span>Minutos pensando en ti: todos ♥</span></div>
+    <div class="tile wide dark reveal" style="--d:1.1s"><b>Minutos pensando en ti: todos ♥</b></div>
   </div>
   <p class="small reveal center" style="--d:1.4s;margin-top:10px">📸 Haz captura y guárdalo</p>
   <div class="center"><button class="btn reveal" style="--d:1.6s" id="againBtn">Volver a verlo</button></div>`});
